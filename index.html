@@ -97,7 +97,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue-2);outline:none}
 .lbl .qr svg,.lbl .qr img{width:100%;height:100%;display:block}
 .lbl .code-txt{font-size:7pt;font-family:monospace;letter-spacing:.3px}
 .lbl .desc{font-weight:700;text-transform:uppercase;text-align:center;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
-.lbl .frame{position:absolute;inset:1mm;border:0 solid #000}
+.lbl .frame{position:absolute;inset:0;border:0 solid #000}
 .lbl .half{position:absolute;top:0}
 .lbl .cutline{position:absolute;top:0;bottom:0;border-left:.3mm dashed #000;z-index:3}
 .lbl .txt{position:absolute;inset:0;padding:1.5mm;display:flex;flex-direction:column}
@@ -839,7 +839,7 @@ function printNodes(nodes, mode){
     $('page-style').textContent = '@page{size:'+w+'mm '+h+'mm;margin:0}';
     nodes.forEach(n=>{
       if (S.set.ox || S.set.oy) n.style.transform = 'translate('+mm(S.set.ox)+','+mm(S.set.oy)+')';
-      root.append(el('div', {class:'pg', style:'width:'+mm(w)+';height:'+mm(h-0.3)}, n));
+      root.append(el('div', {class:'pg', style:'width:'+mm(w)+';height:'+mm(h)}, n));
     });
   }
   fitText(root);
